@@ -1,0 +1,22 @@
+<?php
+session_start();
+
+$host = 'localhost';
+$db   = 'uchus_rf';
+$user = 'root';
+$pass = ''; // Если у вас есть пароль для MySQL, укажите его здесь
+$charset = 'utf8mb4';
+
+$dsn = "mysql:host=$host;dbname=$db;charset=$charset";
+$options = [
+    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+    PDO::ATTR_EMULATE_PREPARES   => false,
+];
+
+try {
+    $pdo = new PDO($dsn, $user, $pass, $options);
+} catch (\PDOException $e) {
+    die("Ошибка подключения к БД: " . $e->getMessage());
+}
+?>
